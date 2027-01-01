@@ -4,9 +4,9 @@
 
 A useful AI workflow should not disappear when the chat ends. M2AI Skills Pack captures recurring methods as inspectable skill files: clarify a goal, hand work to another agent, review an artifact, diagnose a failure, or prepare a video prompt. The aim is to make the next attempt easier to reproduce and judge.
 
-The source contains **186 skills in seven themed plugins**, covering 13 working divisions. Choose the methods relevant to your work, inspect their requirements, and adapt them to your environment. A skill is a procedure for an assistant to follow; installing one is not proof that its integrations are configured or its output is correct.
+The source contains **188 skills in seven themed plugins**, covering 13 working divisions. Choose the methods relevant to your work, inspect their requirements, and adapt them to your environment. A skill is a procedure for an assistant to follow; installing one is not proof that its integrations are configured or its output is correct.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-blueviolet)](#install) [![Skills](https://img.shields.io/badge/skills-186-brightgreen.svg)](#the-catalog)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-blueviolet)](#install) [![Skills](https://img.shields.io/badge/skills-188-brightgreen.svg)](#the-catalog)
 
 ## What Matt's using now
 
@@ -58,7 +58,7 @@ The pack ships as **7 themed plugins** from this one repo. Install only the ones
 | [`m2ai-safety-verification`](m2ai-safety-verification/) | 28 | Guardrails, permissions, kill switches, and judgment gates before an agent acts. Hostile-reviewer passes and trust scoring before anything ships. |
 | [`m2ai-agent-ops`](m2ai-agent-ops/) | 17 | Health checks, diagnostics, post-mortems, and run observability. |
 | [`m2ai-model-economics`](m2ai-model-economics/) | 28 | Routing, migration, cross-model review, and provider monitoring. Token spend, boot tax, and inference-cost exposure. Lock-in scoring, licensing, and exit-cost analysis. |
-| [`m2ai-build-tooling`](m2ai-build-tooling/) | 38 | Spec-first build loops, code comprehension, and migration safety. Build, audit, convert, and maintain skills, tools, and MCP servers. |
+| [`m2ai-build-tooling`](m2ai-build-tooling/) | 40 | Spec-first build loops, code comprehension, and migration safety. Build, audit, convert, and maintain skills, tools, and MCP servers. |
 | [`m2ai-strategy-analysis`](m2ai-strategy-analysis/) | 27 | Briefings, stress-tests, market signals, and workflow-investment scoring. |
 | [`m2ai-workflow-content`](m2ai-workflow-content/) | 21 | Sessions, handoffs, recall, calendar, and remote access. Image and video prompt engineering and shorts pipelines. |
 
@@ -123,6 +123,12 @@ New to Claude Code agents? [`templates/starter-kit/`](templates/starter-kit/) co
 
 Copy `CLAUDE.md.template` to `~/.claude/CLAUDE.md` and `agent.yaml.example` to `agents/<your-agent-name>/agent.yaml`, fill in your details, then install the skills above. The `rules/` subfolder contains starter rule files for shell safety and architecture discipline that `CLAUDE.md.template` already points to.
 
+## Prompts
+
+| File | What it is |
+|---|---|
+| [`racing-sim-prompt.md`](templates/prompts/racing-sim-prompt.md) | A copy-paste prompt for building a racing sim in Unreal Engine on a real road you pick. Fill in the seven choices in brackets first. |
+
 ## What's inside
 
 | Division | Skills | Focus |
@@ -134,13 +140,13 @@ Copy `CLAUDE.md.template` to `~/.claude/CLAUDE.md` and `agent.yaml.example` to `
 | 💰 [Cost & Token Economics](#cost--token-economics) | 6 | Token spend, boot tax, and inference-cost exposure. |
 | 🔓 [Portability & Vendor Independence](#portability--vendor-independence) | 10 | Lock-in scoring, licensing, and exit-cost analysis. |
 | 🧠 [Context & Memory](#context--memory) | 8 | Context hygiene, memory architecture, and world-model design. |
-| 🏭 [Build Pipelines & Code Comprehension](#build-pipelines--code-comprehension) | 16 | Spec-first build loops, code comprehension, and migration safety. |
+| 🏭 [Build Pipelines & Code Comprehension](#build-pipelines--code-comprehension) | 18 | Spec-first build loops, code comprehension, and migration safety. |
 | 🧰 [Skills, Tools & MCP](#skills-tools--mcp) | 22 | Build, audit, convert, and maintain skills, tools, and MCP servers. |
 | 📊 [Strategy & Business Analysis](#strategy--business-analysis) | 27 | Briefings, stress-tests, market signals, and workflow-investment scoring. |
 | ✅ [Deliverable Quality & Verification](#deliverable-quality--verification) | 10 | Hostile-reviewer passes and trust scoring before anything ships. |
 | 🗂️ [Productivity & Workflow](#productivity--workflow) | 16 | Sessions, handoffs, recall, calendar, and remote access. |
 | 🎬 [Content & Media](#content--media) | 5 | Image and video prompt engineering and shorts pipelines. |
-| | **186** | |
+| | **188** | |
 
 ## The catalog
 
@@ -299,6 +305,8 @@ Copy `CLAUDE.md.template` to `~/.claude/CLAUDE.md` and `agent.yaml.example` to `
 | [dark-code-audit](m2ai-build-tooling/skills/dark-code-audit/) | Scan a codebase to map where human comprehension has gone missing -- identifying modules with no decision logs, no be… | Onboarding to a new repo, auditing AI-generated code risk, assessing technical debt from comprehension gaps, or as a periodic h… |
 | [explanation-artifact-generator](m2ai-build-tooling/skills/explanation-artifact-generator/) | Walk through a 4-question comprehension template for any project artifact (repo, feature, tool) and produce a structu… | The user says "explanation artifact", "explain this project", "comprehension template", "4-question template", "what did I lear… |
 | [image-to-implementation](m2ai-build-tooling/skills/image-to-implementation/) | Generate a visual reference image for a UI or design concept, then produce a structured implementation prompt that ha… | Closes the "AI invents bad taste" failure mode by anchoring implementation to a concrete visual rather than a text description… |
+| [implement-and-review](m2ai-build-tooling/skills/implement-and-review/) | Claude builds a task, Codex reviews each pass in a fresh read-only session, and Claude fixes the blocking issues until nothing is blocking or the rounds run out. | You want something built with a Codex review loop, or say "/implement-and-review" |
+| [make-it-better](m2ai-build-tooling/skills/make-it-better/) | Polishes the visuals of a working game or sim until they hold up next to your references, with Codex as the picky reviewer. | A playable game needs to look better without changing how it plays, or you say "/make-it-better" |
 | [mismatch-check](m2ai-build-tooling/skills/mismatch-check/) | Diagnose whether your current agent tooling matches your actual problem. | Evaluating an existing agent setup, troubleshooting why an agent isn't delivering, or when someone says "why isn't this working… |
 | [self-healing-claudex](m2ai-build-tooling/skills/self-healing-claudex/) | Self-healing build pipeline with Planner/Builder + Codex adversarial review. | The user says "self-healing claudex", "claudex build", "PBJ with codex review", "two-vendor build loop", or wants Codex (not ju… |
 | [self-healing-pipeline](m2ai-build-tooling/skills/self-healing-pipeline/) | Self-healing build pipeline with Planner/Builder/Judge loop. | The user says "self-healing pipeline", "healing build", "auto-fix pipeline", "build with retries", or wants a resilient impleme… |
@@ -448,6 +456,7 @@ A few skills contain environment-specific references. They still work, but you m
 - **what-am-i-forgetting** : most useful if you maintain a memory-index file, per-project TODO/NEXT files, and daily notes. Without them, it falls back to folder inventory + cron listings.
 - **gemini-rescue** : requires a Gemini MCP server exposing `gemini_ask` and `gemini_run` tools. Configure with your Google API key.
 - **self-healing-claudex** : requires the Codex CLI (`codex`) installed and authenticated. Falls back to the all-Claude `/self-healing-pipeline` if Codex is unavailable.
+- **implement-and-review**, **make-it-better** : require the Codex CLI (`codex`) installed and signed in. Without it they stop and mark the work NOT REVIEWED.
 - **tldr** -- assumes an Obsidian vault at `~/vault/`. Adjust the path in the skill if your vault lives elsewhere.
 - **life-engine** -- reference implementation, not plug-and-play. Shows how one user wired Gmail, Google Calendar, an idea-catcher DB, and changelog tracking into a 30-minute proactive loop. Read the Adaptation Guide at the bottom of the skill to build your own.
 - **silver-platter** : uses Jinja2 for HTML rendering (`pip install jinja2`). Examples use fictional business personas.

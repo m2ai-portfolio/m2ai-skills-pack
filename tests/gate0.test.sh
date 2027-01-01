@@ -184,9 +184,9 @@ t "C-12 / C-26 full leak scan over ALL tracked files under skills/"
 bash scripts/leak-scan.sh >/dev/null 2>&1 && ok "leak-scan clean" || { bash scripts/leak-scan.sh; bad "leaks found"; }
 
 # ---------- item 4: manifest SSOT ----------
-t "C-13 manifest assigns 186 skills"
+t "C-13 manifest assigns 188 skills"
 N=$(python3 -c "import json;print(len(json.load(open('skills-manifest.json'))['skills']))")
-[ "$N" = "186" ] && ok "186 skills" || bad "manifest has $N, expected 186"
+[ "$N" = "188" ] && ok "188 skills" || bad "manifest has $N, expected 188"
 
 t "C-14 zero orphans, zero ghosts, zero duplicates (symmetric diff, both directions)"
 python3 - <<'PY' && ok "manifest == disk, each skill in exactly one plugin" || bad "manifest/disk mismatch"
@@ -284,8 +284,8 @@ ACTUAL_PLUGINS=$(ls -d m2ai-*/ 2>/dev/null | wc -l)
   && ok "$ACTUAL_PLUGINS themed plugin dirs present (manifest says $EXPECTED_PLUGINS)" \
   || bad "expected $EXPECTED_PLUGINS plugin dirs, found $ACTUAL_PLUGINS"
 [ ! -e skills ] && ok "the old monolithic skills/ dir is gone" || bad "skills/ still exists -- split incomplete"
-[ "$(find m2ai-*/skills -maxdepth 2 -name SKILL.md 2>/dev/null | wc -l)" = "186" ] \
-  && ok "all 186 skills live under the plugin dirs" || bad "skill count under plugins != 186"
+[ "$(find m2ai-*/skills -maxdepth 2 -name SKILL.md 2>/dev/null | wc -l)" = "188" ] \
+  && ok "all 188 skills live under the plugin dirs" || bad "skill count under plugins != 188"
 
 t "C-20 INVERTED (Phase 3, 2026-07-16): the work IS published, and local matches the remote"
 # THIS GUARD WAS NOT WEAKENED, ITS PREMISE WAS LIFTED BY THE OWNER. Read before touching it.
